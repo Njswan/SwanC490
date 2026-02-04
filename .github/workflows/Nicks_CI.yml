@@ -27,6 +27,3 @@ jobs:
             vosk-tts \
             python test_transcribe.py
 
-├── Dockerfile
-├── main.py
-└── test_transcribe.py
