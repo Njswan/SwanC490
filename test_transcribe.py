@@ -11,22 +11,27 @@ def test_transcription():
 
     wf = wave.open('clinton.wav', 'rb')
 
-    result_text = ''
-    while True:
-        data = wf.readframes(4000)
-        if len(data) == 0:
-            break
-        if recognizer.AcceptWaveform(data):
-            result = json.loads(recognizer.Result())
-            result_text += result.get('text', '') + ' '
+    text = ''
+    with open('Filetranscript.txt', 'a+') as file:
+        while True:
+            data = wf.readframes(4000)
+            if len(data) == 0:
+                break
+
+            if recognizer.AcceptWaveform(data):
+                result = json.loads(recognizer.Result())
+                text += result.get('text', '') + ' '
+                if text:
+                    file.write(text + "\n")
+
 
     final = json.loads(recognizer.FinalResult())
-    result_text += final.get('text', '')
+    text += final.get('text', '')
 
     wf.close()
 
-    assert len(result_text.strip()) > 0, 'No speech detected'
-    print(f'Transcribed: {result_text}')
+    assert len(text.strip()) > 0, 'No speech detected'
+    print(f'Transcribed: {text}')
 
 
 if __name__ == '__main__':
