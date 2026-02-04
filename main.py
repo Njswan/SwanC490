@@ -74,4 +74,4 @@ elif choice == "2":
 
     wf.close()
     p.terminate()
-    print("Done.")
+    print("\nDone.")
