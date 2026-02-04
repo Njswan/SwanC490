@@ -24,7 +24,6 @@ def test_transcription():
                 if text:
                     file.write(text + "\n")
 
-
     final = json.loads(recognizer.FinalResult())
     text += final.get('text', '')
     wf.close()
