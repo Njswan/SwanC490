@@ -18,5 +18,6 @@ RUN wget https://alphacephei.com/vosk/models/vosk-model-en-us-0.22-lgraph.zip \
 
 COPY ./main.py .
 COPY ./test_transcribe.py .
+COPY ./clinton.wav .
 
 CMD ["python", "test_transcribe.py"]
