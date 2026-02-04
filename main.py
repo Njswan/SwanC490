@@ -12,7 +12,6 @@ if not os.path.exists(MODEL_PATH):
 
 model = vosk.Model(MODEL_PATH)
 recognizer = vosk.KaldiRecognizer(model, 16000)
-p = pyaudio.PyAudio()
 
 choice = input("Will you be speaking or playing a file? (1 = speak, 2 = file): ")
 while choice not in ("1", "2"):
@@ -20,6 +19,7 @@ while choice not in ("1", "2"):
     choice = input("Please enter 1 for speaking or 2 for file: ")
 
 if choice == "1":
+    p = pyaudio.PyAudio()
     for i in range(p.get_device_count()):
         device_info = p.get_device_info_by_index(i)
         if device_info.get('maxInputChannels') > 0:

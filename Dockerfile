@@ -1,6 +1,22 @@
 FROM python:3.12-slim
 LABEL authors="nicho"
-WORKDIR /Users/nicho/PycharmProjects/C490TTS
-RUN pip install vosk pyaudio
-COPY ./main.py /app
-CMD ["python","main.py"]
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    portaudio19-dev \
+    unzip \
+    wget \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install vosk pyaudio flake8
+
+RUN wget https://alphacephei.com/vosk/models/vosk-model-en-us-0.22-lgraph.zip \
+    && unzip vosk-model-en-us-0.22-lgraph.zip \
+    && rm vosk-model-en-us-0.22-lgraph.zip
+
+COPY ./main.py .
+COPY ./test_transcribe.py .
+
+CMD ["python", "main.py"]
