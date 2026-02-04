@@ -73,5 +73,4 @@ elif choice == "2":
                     file.write(text + "\n")
 
     wf.close()
-    p.terminate()
     print("\nDone.")
