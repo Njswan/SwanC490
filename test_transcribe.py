@@ -12,7 +12,7 @@ def test_transcription():
     wf = wave.open('clinton.wav', 'rb')
 
     text = ''
-    with open('Filetranscript.txt', 'a+') as file:
+    with open('Filetranscript.txt', 'w+') as file:
         while True:
             data = wf.readframes(4000)
             if len(data) == 0:
@@ -21,12 +21,13 @@ def test_transcription():
             if recognizer.AcceptWaveform(data):
                 result = json.loads(recognizer.Result())
                 text += result.get('text', '') + ' '
-                if text:
-                    file.write(text + "\n")
 
-    final = json.loads(recognizer.FinalResult())
-    text += final.get('text', '')
-    wf.close()
+
+        final = json.loads(recognizer.FinalResult())
+        text += final.get('text', '')
+        file.write(text + "\n")
+        wf.close()
+
 
     assert len(text.strip()) > 0, 'No speech detected'
     print(f'Transcribed: {text}')

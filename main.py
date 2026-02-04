@@ -47,7 +47,7 @@ if choice == "1":
                 text = result.get("text", "")
                 if text:
                     print(f"Words recognized: {text}")
-                    with open('Spoken_words.txt', 'a') as file:
+                    with open('Spoken_words.txt', 'w+') as file:
                         file.write(text + "\n")
 
     except KeyboardInterrupt:
@@ -61,7 +61,7 @@ elif choice == "2":
     filename = input("please enter filename:")
     wf = wave.open(filename, "rb")
 
-    with open('Filetranscript.txt', 'a+') as file:
+    with open('Filetranscript.txt', 'w+') as file:
         while True:
             data = wf.readframes(4000)
             if len(data) == 0:
