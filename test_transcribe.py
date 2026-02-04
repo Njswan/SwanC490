@@ -27,7 +27,6 @@ def test_transcription():
 
     final = json.loads(recognizer.FinalResult())
     text += final.get('text', '')
-
     wf.close()
 
     assert len(text.strip()) > 0, 'No speech detected'
