@@ -25,7 +25,6 @@ def test_transcription():
         text += final.get('text', '')
         file.write(text + "\n")
         wf.close()
-
     assert len(text.strip()) > 0, 'No speech detected'
     print(f'Transcribed: {text}')
 
