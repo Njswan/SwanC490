@@ -23,7 +23,7 @@ jobs:
       - name: Run tests
         run: |
           docker run --rm \
-            -v ${{ github.workspace }}/test_audio:/app/test_audio \
+            -v ${{ github.workspace }}/test_audio:/app/clinton.wav \
             vosk-tts \
             python test_transcribe.py
 
