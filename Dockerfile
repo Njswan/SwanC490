@@ -16,7 +16,7 @@ RUN wget https://alphacephei.com/vosk/models/vosk-model-en-us-0.22-lgraph.zip \
     && unzip vosk-model-en-us-0.22-lgraph.zip \
     && rm vosk-model-en-us-0.22-lgraph.zip
 
-COPY ./main.py .
+
 COPY ./test_transcribe.py .
 
-CMD ["python", "main.py"]
+CMD ["python", "test_transcribe.py"]
