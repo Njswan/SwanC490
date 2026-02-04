@@ -1,1 +1,32 @@
-name: Nicks_CI
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t vosk-tts .
+
+      - name: Run linter
+        run: docker run --rm vosk-tts flake8 main.py test_transcribe.py --max-line-length=120
+
+      - name: Run tests
+        run: |
+          docker run --rm \
+            -v ${{ github.workspace }}/test_audio:/app/test_audio \
+            vosk-tts \
+            python test_transcribe.py
+
+├── Dockerfile
+├── main.py
+└── test_transcribe.py
