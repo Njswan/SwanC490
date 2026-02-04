@@ -21,14 +21,10 @@ def test_transcription():
             if recognizer.AcceptWaveform(data):
                 result = json.loads(recognizer.Result())
                 text += result.get('text', '') + ' '
-
-
         final = json.loads(recognizer.FinalResult())
         text += final.get('text', '')
         file.write(text + "\n")
         wf.close()
-
-
     assert len(text.strip()) > 0, 'No speech detected'
     print(f'Transcribed: {text}')
 
