@@ -3,7 +3,7 @@ from main import MODEL_PATH, check_model, file_transcription
 import vosk
 
 
-def test_file_transcription(monkeypatch,capsys):
+def test_file_transcription(monkeypatch, capsys):
     monkeypatch.setattr('builtins.input', lambda _: 'clinton.wav')
 
     check_model()
