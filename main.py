@@ -73,6 +73,8 @@ def file_transcription(recognizer):
     filename = input("please enter filename:")
     wf = wave.open(filename, "rb")
 
+    all_text = []
+
     with open('Filetranscript.txt', 'w+') as file:
         while True:
             data = wf.readframes(4000)
@@ -83,7 +85,14 @@ def file_transcription(recognizer):
                 text = result.get("text", "")
                 if text:
                     file.write(text + "\n")
+                    all_text.append(text)
 
+        final = json.loads(recognizer.FinalResult())
+        if final.get("text"):
+            file.write(final["text"] + "\n")
+            all_text.append(final["text"])
+
+    print(' '.join(all_text))
     wf.close()
     print("\nDone.")
 
