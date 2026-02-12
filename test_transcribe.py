@@ -1,34 +1,25 @@
-import wave
-import json
+import pytest
+from main import MODEL_PATH, check_model, file_transcription
 import vosk
 
-MODEL_PATH = "vosk-model-en-us-0.22-lgraph"
 
+def test_file_transcription(monkeypatch, capsys):
+    monkeypatch.setattr("builtins.input", lambda _: "clinton.wav")
 
-def test_transcription():
+    check_model()
     model = vosk.Model(MODEL_PATH)
     recognizer = vosk.KaldiRecognizer(model, 16000)
 
-    wf = wave.open("clinton.wav", "rb")
+    file_transcription(recognizer)
 
-    text = ""
-    with open("Filetranscript.txt", "w+") as file:
-        while True:
-            data = wf.readframes(4000)
-            if len(data) == 0:
-                break
+    with open("Filetranscript.txt", "r") as f:
+        content = f.read()
 
-            if recognizer.AcceptWaveform(data):
-                result = json.loads(recognizer.Result())
-                text += result.get("text", "") + " "
-        final = json.loads(recognizer.FinalResult())
-        text += final.get("text", "")
-        file.write(text + "\n")
-        wf.close()
-    assert len(text.strip()) > 0, "No speech detected"
-    print(f"Transcribed: {text}")
+    captured = capsys.readouterr()
+    print(f"\n\nTranscribed: {captured.out}\n")
+
+    assert len(content.strip()) > 0, "No speech detected"
 
 
 if __name__ == "__main__":
-    test_transcription()
-    print("\nTest passed!")
+    pytest.main([__file__, "-v", "-s"])

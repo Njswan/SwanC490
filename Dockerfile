@@ -10,7 +10,7 @@ RUN apt-get update && apt-get install -y \
     wget \
     && rm -rf /var/lib/apt/lists/*
 
-RUN pip install vosk pyaudio flake8
+RUN pip install vosk pyaudio flake8 requests python-dotenv pytest
 
 RUN wget https://alphacephei.com/vosk/models/vosk-model-en-us-0.22-lgraph.zip \
     && unzip vosk-model-en-us-0.22-lgraph.zip \
