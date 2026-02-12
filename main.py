@@ -5,7 +5,7 @@ import vosk
 import pyaudio
 
 
-MODEL_PATH = 'vosk-model-en-us-0.22-lgraph'
+MODEL_PATH = "vosk-model-en-us-0.22-lgraph"
 if not os.path.exists(MODEL_PATH):
     print("ERROR VOSK MODEL NOT FOUND")
     exit(1)
@@ -22,7 +22,7 @@ if choice == "1":
     p = pyaudio.PyAudio()
     for i in range(p.get_device_count()):
         device_info = p.get_device_info_by_index(i)
-        if device_info.get('maxInputChannels') > 0:
+        if device_info.get("maxInputChannels") > 0:
             print(f"Input Device ID {i}: {device_info.get('name')}")
 
     INPUT_DEVICE_INDEX = int(input("Please enter the ID number of the device: "))
@@ -35,7 +35,7 @@ if choice == "1":
         rate=16000,
         input=True,
         frames_per_buffer=8192,
-        input_device_index=INPUT_DEVICE_INDEX
+        input_device_index=INPUT_DEVICE_INDEX,
     )
     stream.start_stream()
 
@@ -47,7 +47,7 @@ if choice == "1":
                 text = result.get("text", "")
                 if text:
                     print(f"Words recognized: {text}")
-                    with open('Spoken_words.txt', 'w+') as file:
+                    with open("Spoken_words.txt", "w+") as file:
                         file.write(text + "\n")
 
     except KeyboardInterrupt:
@@ -61,7 +61,7 @@ elif choice == "2":
     filename = input("please enter filename:")
     wf = wave.open(filename, "rb")
 
-    with open('Filetranscript.txt', 'w+') as file:
+    with open("Filetranscript.txt", "w+") as file:
         while True:
             data = wf.readframes(4000)
             if len(data) == 0:
