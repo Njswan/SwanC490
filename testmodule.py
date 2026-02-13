@@ -9,7 +9,6 @@ from HttpClient import login, getmeetingrooms, bookroom, getbookings
 def auth_token():
     token = login()
     # This will show up in your terminal
-    print(f"\nDEBUG: Captured Token is -> {token}")
     return token
 
 
