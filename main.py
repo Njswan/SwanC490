@@ -4,7 +4,7 @@ import json
 import vosk
 import pyaudio
 
-MODEL_PATH = 'vosk-model-en-us-0.22-lgraph'
+MODEL_PATH = "vosk-model-en-us-0.22-lgraph"
 
 
 def check_model():
@@ -24,7 +24,7 @@ def get_user_choice():
 def list_audio_devices(p):
     for i in range(p.get_device_count()):
         device_info = p.get_device_info_by_index(i)
-        if device_info.get('maxInputChannels') > 0:
+        if device_info.get("maxInputChannels") > 0:
             print(f"Input Device ID {i}: {device_info.get('name')}")
 
 
@@ -46,7 +46,7 @@ def live_speech_recognition(recognizer):
         rate=16000,
         input=True,
         frames_per_buffer=8192,
-        input_device_index=INPUT_DEVICE_INDEX
+        input_device_index=INPUT_DEVICE_INDEX,
     )
     stream.start_stream()
 
@@ -58,7 +58,7 @@ def live_speech_recognition(recognizer):
                 text = result.get("text", "")
                 if text:
                     print(f"Words recognized: {text}")
-                    with open('Spoken_words.txt', 'w+') as file:
+                    with open("Spoken_words.txt", "w+") as file:
                         file.write(text + "\n")
 
     except KeyboardInterrupt:
@@ -75,7 +75,7 @@ def file_transcription(recognizer):
 
     all_text = []
 
-    with open('Filetranscript.txt', 'w+') as file:
+    with open("Filetranscript.txt", "w+") as file:
         while True:
             data = wf.readframes(4000)
             if len(data) == 0:
@@ -92,7 +92,7 @@ def file_transcription(recognizer):
             file.write(final["text"] + "\n")
             all_text.append(final["text"])
 
-    print(' '.join(all_text))
+    print(" ".join(all_text))
     wf.close()
     print("\nDone.")
 
