@@ -21,7 +21,7 @@ jobs:
         run: docker run --rm vosk-tts flake8 main.py testmodule.py --max-line-length=999
 
       - name: Run tests
-       env:
+        env:
           SLOGIN: ${{ secrets.SLOGIN }}
           SPASS: ${{ secrets.SPASS }}
           SURLOGIN: ${{ secrets.SURLOGIN }}
