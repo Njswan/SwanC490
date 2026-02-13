@@ -41,7 +41,7 @@ def getmeetingrooms(accessToken):
     if result.status_code==200:
         print(result.status_code)
         response=json.loads(result.content)
-        print(response)
+        print("Metting Rooms Available:", response)
     else:
         print(result.status_code)
         print("TOKEN AUTH FAILED")
@@ -75,7 +75,7 @@ def getbookings(accessToken):
     if result.status_code==200:
         response=json.loads(result.content)
         print(result.status_code)
-        print(response)
+        print("Current Bookings:", response)
     else:
         print(result.status_code)
         print("TOKEN AUTH FAILED, UNABLE TO RETRIEVE BOOKINGS, PLEASE CONTACT SYTEM ADMIN.")
