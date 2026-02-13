@@ -1,7 +1,7 @@
 import pytest
 import vosk
 from main import MODEL_PATH, check_model, file_transcription
-from HttpClient import login,getmeetingrooms,bookroom,getbookings,delmeeting
+from HttpClient import login,getmeetingrooms,bookroom,getbookings
 @pytest.fixture(scope="session")
 def auth_token():
     token = login()
@@ -25,7 +25,7 @@ def test_file_transcription(monkeypatch, capsys):
     print(f'\n\nTranscribed: {captured.out}\n')
 
     assert len(content.strip()) > 0, 'No speech detected'
-def test_httpclientlogin(monkeypatch, capsys):
+def test_httpclientlogin(capsys):
     login()
     captured = capsys.readouterr()
     assert "200" in captured.out
@@ -42,8 +42,9 @@ def test_stomprtest(capsys,auth_token,monkeypatch):
         '2026-04-28 11:15 AM',  # start_time
         '2026-04-28 11:25 AM',  # end_time
         '4'  # room_id
+
     ])
-    monkeypatch.setattr('builtins.input', lambda _: next(inputs))
+    monkeypatch.setattr('builtins.input' , lambda _: next(inputs))
     bookroom(auth_token)
     captured = capsys.readouterr()
     assert "201" in captured.out
@@ -51,6 +52,7 @@ def test_stomprtest(capsys,auth_token,monkeypatch):
         '2026-04-28 11:15 AM',  # start_time
         '2026-04-28 11:25 AM',  # end_time
         '4'  # room_id
+
     ])
     monkeypatch.setattr('builtins.input', lambda _: next(inputs))
     bookroom(auth_token)
