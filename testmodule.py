@@ -1,5 +1,6 @@
 import pytest
 import vosk
+import time
 from main import MODEL_PATH, check_model, file_transcription
 from HttpClient import login, getmeetingrooms, bookroom, getbookings
 
@@ -46,22 +47,29 @@ def test_httpclientgetbookings(capsys, auth_token):
     print(f'\n{captured.out}')
 
 
-def test_stomprtest(capsys, auth_token, monkeypatch):
-    inputs = iter([
-        '2026-04-28 11:15 AM',  # start_time
-        '2026-04-28 11:25 AM',  # end_time
-        '4'  # room_id
+def test_stomprtest(capsys,auth_token,monkeypatch):
+    ts = int(time.time())
 
+    rand_min = (ts % 44) + 1
+    rand_day = (ts % 28) + 1
+    rand_month = (ts % 12) + 1
+    rand_year = 2030 + (ts % 20)  # 2030-2049
+
+    start_time = f"{rand_year}-{rand_month:02d}-{rand_day:02d} 11:{rand_min:02d} AM"
+    end_time = f"{rand_year}-{rand_month:02d}-{rand_day:02d} 11:{rand_min + 15:02d} AM"
+    inputs = iter([
+        start_time,  # start_time
+        end_time,  # end_time
+        '4'  # room_id
     ])
     monkeypatch.setattr('builtins.input', lambda _: next(inputs))
     bookroom(auth_token)
     captured = capsys.readouterr()
     assert "201" in captured.out
     inputs = iter([
-        '2026-04-28 11:15 AM',  # start_time
-        '2026-04-28 11:25 AM',  # end_time
+        start_time,  # start_time
+        end_time,  # end_time
         '4'  # room_id
-
     ])
     monkeypatch.setattr('builtins.input', lambda _: next(inputs))
     bookroom(auth_token)

@@ -61,6 +61,7 @@ def bookroom(accessToken):
     if result.status_code==201:
         print("meeting creation success")
         print(result.status_code)
+        print(result.content)
     else:
         print("FAILURE")
         print(result.status_code)
@@ -100,7 +101,7 @@ def main():
         #getmeetingrooms(accessToken)
         #bookroom(accessToken)
         getbookings(accessToken)
-        #bookroom(accessToken)
+        bookroom(accessToken)
         delmeeting(accessToken)
 if __name__ == "__main__":
     print("SCRIPT STARTED")
