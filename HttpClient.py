@@ -70,7 +70,6 @@ def getbookings(accessToken):
     result = requests.get(
         url=MY_SURLLIST,
         headers={"Authorization": f"Bearer {accessToken}"},
-        ##need to split token into access and refresh and pass those specific strings and it works
 
     )
     if result.status_code==200:
