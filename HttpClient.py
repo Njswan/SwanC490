@@ -1,4 +1,3 @@
-from time import strftime
 import requests
 import os
 import json

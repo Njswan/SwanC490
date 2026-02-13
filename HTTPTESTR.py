@@ -4,7 +4,6 @@ from HttpClient import login,getmeetingrooms,bookroom,getbookings,delmeeting
 @pytest.fixture(scope="session")
 def auth_token():
     token = login()
-    # This will show up in your terminal
     print(f"\nDEBUG: Captured Token is -> {token}")
     return token
 def test_httpclientlogin(monkeypatch, capsys):
@@ -43,5 +42,3 @@ def test_stomprtest(capsys,auth_token,monkeypatch):
 
 if __name__ == '__main__':
     pytest.main([__file__, '-v', '-s'])
-
-    ##monkeypatch.setattr('builtins.input', lambda _:'')

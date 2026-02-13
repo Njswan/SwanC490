@@ -1,6 +1,5 @@
 import pytest
 import vosk
-from dotenv import load_dotenv
 from main import MODEL_PATH, check_model, file_transcription
 from HttpClient import login,getmeetingrooms,bookroom,getbookings,delmeeting
 @pytest.fixture(scope="session")
