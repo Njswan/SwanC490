@@ -1,13 +1,16 @@
 import pytest
 import vosk
 from main import MODEL_PATH, check_model, file_transcription
-from HttpClient import login,getmeetingrooms,bookroom,getbookings
+from HttpClient import login, getmeetingrooms, bookroom, getbookings
 @pytest.fixture(scope="session")
+
+
 def auth_token():
     token = login()
     # This will show up in your terminal
     print(f"\nDEBUG: Captured Token is -> {token}")
     return token
+
 
 def test_file_transcription(monkeypatch, capsys):
     monkeypatch.setattr('builtins.input', lambda _: 'clinton.wav')
