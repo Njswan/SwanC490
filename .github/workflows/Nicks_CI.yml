@@ -26,4 +26,12 @@ jobs:
             -v ${{ github.workspace }}/clinton.wav:/app/clinton.wav \
             vosk-tts \
             python test_transcribe.py -v -s
+        env:
+          SLOGIN: ${{ secrets.SLOGIN }}
+          SPASS: ${{ secrets.SPASS }}
+          SURLOGIN: ${{ secrets.SURLOGIN }}
+          SURLAVAILABLE: ${{ secrets.SURLAVAILABLE }}
+          SURLBOOK: ${{ secrets.SURLBOOK }}
+          SURLLIST: ${{ secrets.SURLLIST }}
+          SURLCANCEL: ${{ secrets.SURLCANCEL }}
 
