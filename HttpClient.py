@@ -97,7 +97,7 @@ def delmeeting(accessToken):
 def main():
     accessToken=login()
     if accessToken:
-        #getmeetingrooms(accessToken)
+        getmeetingrooms(accessToken)
         getbookings(accessToken)
         bookroom(accessToken)
         delmeeting(accessToken)
