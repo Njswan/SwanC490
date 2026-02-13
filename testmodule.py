@@ -34,8 +34,6 @@ def test_httpclientlogin(capsys):
     login()
     captured = capsys.readouterr()
     assert "200" in captured.out
-
-
     assert "Token Successfully generated" in captured.out
     print(f'\n{captured.out}')
 
@@ -48,14 +46,14 @@ def test_httpclientgetbookings(capsys, auth_token):
     print(f'\n{captured.out}')
 
 
-def test_stomprtest(capsys,auth_token,monkeypatch):
+def test_stomprtest(capsys, auth_token, monkeypatch):
     inputs = iter([
         '2026-04-28 11:15 AM',  # start_time
         '2026-04-28 11:25 AM',  # end_time
         '4'  # room_id
 
     ])
-    monkeypatch.setattr('builtins.input' , lambda _: next(inputs))
+    monkeypatch.setattr('builtins.input', lambda _: next(inputs))
     bookroom(auth_token)
     captured = capsys.readouterr()
     assert "201" in captured.out
@@ -70,7 +68,6 @@ def test_stomprtest(capsys,auth_token,monkeypatch):
     captured = capsys.readouterr()
     assert "400" in captured.out
     getbookings(auth_token)
-
 
 
 if __name__ == '__main__':
