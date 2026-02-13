@@ -11,7 +11,7 @@ MY_SURLBOOK=os.getenv("SURLBOOK")
 MY_SURLLIST=os.getenv("SURLLIST")
 MY_SURLCANCEL=os.getenv("SURLCANCEL")
 def login():
-    print("LOGIN")
+    print("Logging in....")
     result = requests.post(
         url=MY_SURLOGIN,
         json={"email":MY_SLOIGN,"password":MY_SPASS}
@@ -32,7 +32,7 @@ def login():
         print(result.status_code)
         print("Login Failed")
 def getmeetingrooms(accessToken):
-    print("gmr")
+    print("Getting Meeting Rooms...:")
     result = requests.get(
         url=MY_SURLAVAILABLE,
         headers={"Authorization": f"Bearer {accessToken}"}
@@ -51,7 +51,6 @@ def bookroom(accessToken):
     room_id = input("please enter room ID:")
 
     url = f"{MY_SURLBOOK}/{room_id}/book/"
-    print(url)
     result = requests.post(
         url=url,
         headers={"Authorization": f"Bearer {accessToken}"},
@@ -59,15 +58,15 @@ def bookroom(accessToken):
 
     )
     if result.status_code==201:
-        print("meeting creation success")
+        print("Successfully Created Meeting!")
         print(result.status_code)
         print(result.content)
     else:
-        print("FAILURE")
+        print("Failure Creating meeting, please contact system admin")
         print(result.status_code)
 
 def getbookings(accessToken):
-    print("Getting bookings from server:")
+    print("Getting bookings from server....")
     result = requests.get(
         url=MY_SURLLIST,
         headers={"Authorization": f"Bearer {accessToken}"},
@@ -81,7 +80,7 @@ def getbookings(accessToken):
         print(result.status_code)
         print("TOKEN AUTH FAILED, UNABLE TO RETRIEVE BOOKINGS, PLEASE CONTACT SYTEM ADMIN.")
 def delmeeting(accessToken):
-    print("Delete meeting")
+    print("Delete meeting function loading...")
     meeting_id = input("please enter meeting ID:")
     url = f"{MY_SURLCANCEL}/{meeting_id}/cancel-booking/"
     result = requests.delete(
@@ -99,7 +98,6 @@ def main():
     accessToken=login()
     if accessToken:
         #getmeetingrooms(accessToken)
-        #bookroom(accessToken)
         getbookings(accessToken)
         bookroom(accessToken)
         delmeeting(accessToken)
