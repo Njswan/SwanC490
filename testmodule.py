@@ -2,6 +2,8 @@ import pytest
 import vosk
 from main import MODEL_PATH, check_model, file_transcription
 from HttpClient import login, getmeetingrooms, bookroom, getbookings
+
+
 @pytest.fixture(scope="session")
 
 
