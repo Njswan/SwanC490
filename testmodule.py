@@ -46,7 +46,7 @@ def test_httpclientgetbookings(capsys, auth_token):
     print(f'\n{captured.out}')
 
 
-def test_stomprtest(capsys,auth_token,monkeypatch):
+def test_stomprtest(capsys, auth_token, monkeypatch):
     ts = int(time.time())
 
     rand_min = (ts % 44) + 1
