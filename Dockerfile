@@ -20,6 +20,6 @@ COPY ./main.py .
 COPY testmodule.py .
 COPY ./clinton.wav .
 COPY ./HttpClient.py .
-COPY ./.env .
+##COPY ./.env .
 
 CMD ["python", "testmodule.py"]
