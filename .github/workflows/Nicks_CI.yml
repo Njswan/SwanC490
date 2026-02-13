@@ -21,12 +21,7 @@ jobs:
         run: docker run --rm vosk-tts flake8 main.py testmodule.py --max-line-length=999
 
       - name: Run tests
-        run: |
-          docker run --rm \
-            -v ${{ github.workspace }}/clinton.wav:/app/clinton.wav \
-            vosk-tts \
-            python testmodule.py -v -s
-        env:
+       env:
           SLOGIN: ${{ secrets.SLOGIN }}
           SPASS: ${{ secrets.SPASS }}
           SURLOGIN: ${{ secrets.SURLOGIN }}
@@ -34,4 +29,16 @@ jobs:
           SURLBOOK: ${{ secrets.SURLBOOK }}
           SURLLIST: ${{ secrets.SURLLIST }}
           SURLCANCEL: ${{ secrets.SURLCANCEL }}
+        run: |
+          docker run --rm \
+            -v ${{ github.workspace }}/clinton.wav:/app/clinton.wav \
+            -e SLOGIN=$SLOGIN \
+            -e SPASS=$SPASS \
+            -e SURLOGIN=$SURLOGIN \
+            -e SURLAVAILABLE=$SURLAVAILABLE \
+            -e SURLBOOK=$SURLBOOK \
+            -e SURLLIST=$SURLLIST \
+            -e SURLCANCEL=$SURLCANCEL \
+            vosk-tts \
+            python testmodule.py -v -s
 
