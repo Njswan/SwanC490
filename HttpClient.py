@@ -80,7 +80,7 @@ def getbookings(accessToken):
 
     )
     if result.status_code == 200:
-        response=json.loads(result.content)
+        response = json.loads(result.content)
         print(result.status_code)
         print("Current Bookings:", response)
     else:
