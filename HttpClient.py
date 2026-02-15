@@ -3,13 +3,13 @@ import os
 import json
 from dotenv import load_dotenv
 load_dotenv()
-MY_SPASS= os.getenv("SPASS")
-MY_SLOIGN= os.getenv("SLOGIN")
-MY_SURLOGIN= os.getenv("SURLOGIN")
-MY_SURLAVAILABLE= os.getenv("SURLAVAILABLE")
-MY_SURLBOOK= os.getenv("SURLBOOK")
-MY_SURLLIST= os.getenv("SURLLIST")
-MY_SURLCANCEL= os.getenv("SURLCANCEL")
+MY_SPASS = os.getenv("SPASS")
+MY_SLOIGN = os.getenv("SLOGIN")
+MY_SURLOGIN = os.getenv("SURLOGIN")
+MY_SURLAVAILABLE = os.getenv("SURLAVAILABLE")
+MY_SURLBOOK = os.getenv("SURLBOOK")
+MY_SURLLIST = os.getenv("SURLLIST")
+MY_SURLCANCEL = os.getenv("SURLCANCEL")
 
 
 def login():
@@ -21,7 +21,7 @@ def login():
     if result.status_code == 200:
         print(result.status_code)
         response = json.loads(result.content)
-        token = response[ "token" ]
+        token = response["token"]
         print("Login Successful")
         i = str(token)
         token = i.split(",")
@@ -38,8 +38,8 @@ def login():
 def getmeetingrooms(accessToken):
     print("Getting Meeting Rooms...:")
     result = requests.get(
-        url = MY_SURLAVAILABLE,
-        headers = {"Authorization": f"Bearer {accessToken}"}
+        url=MY_SURLAVAILABLE,
+        headers={"Authorization": f"Bearer {accessToken}"}
 
     )
     if result.status_code == 200:
@@ -58,9 +58,9 @@ def bookroom(accessToken):
 
     url = f"{MY_SURLBOOK}/{room_id}/book/"
     result = requests.post(
-        url = url,
-        headers = {"Authorization": f"Bearer {accessToken}"},
-        json = {"id":room_id,"start_time": start_time, "end_time": end_time}
+        url=url,
+        headers={"Authorization": f"Bearer {accessToken}"},
+        json={"id": room_id, "start_time": start_time, "end_time": end_time}
 
     )
     if result.status_code == 201:
@@ -75,8 +75,8 @@ def bookroom(accessToken):
 def getbookings(accessToken):
     print("Getting bookings from server....")
     result = requests.get(
-        url = MY_SURLLIST,
-        headers = {"Authorization": f"Bearer {accessToken}"},
+        url=MY_SURLLIST,
+        headers={"Authorization": f"Bearer {accessToken}"},
 
     )
     if result.status_code == 200:
@@ -93,16 +93,16 @@ def delmeeting(accessToken):
     meeting_id = input("please enter meeting ID:")
     url = f"{MY_SURLCANCEL}/{meeting_id}/cancel-booking/"
     result = requests.delete(
-        url = url,
-        headers = {"Authorization": f"Bearer {accessToken}"},
-        json = {"id":meeting_id}
+        url=url,
+        headers={"Authorization": f"Bearer {accessToken}"},
+        json={"id": meeting_id}
     )
     if result.status_code == 204:
         print(result.status_code)
         getbookings(accessToken)
         print("Successful deletion")
     else:
-        print("Failure :(",result.status_code)
+        print("Failure :(", result.status_code)
 
 
 def main():
@@ -112,6 +112,8 @@ def main():
         getbookings(accessToken)
         bookroom(accessToken)
         delmeeting(accessToken)
+
+
 if __name__ == "__main__":
     print("SCRIPT STARTED")
     main()
