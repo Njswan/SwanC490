@@ -5,21 +5,23 @@ from dotenv import load_dotenv
 load_dotenv()
 MY_SPASS=os.getenv( "SPASS" )
 MY_SLOIGN=os.getenv( "SLOGIN" )
-MY_SURLOGIN=os.getenv("SURLOGIN")
-MY_SURLAVAILABLE=os.getenv("SURLAVAILABLE")
-MY_SURLBOOK=os.getenv("SURLBOOK")
-MY_SURLLIST=os.getenv("SURLLIST")
-MY_SURLCANCEL=os.getenv("SURLCANCEL")
+MY_SURLOGIN=os.getenv( "SURLOGIN" )
+MY_SURLAVAILABLE=os.getenv( "SURLAVAILABLE" )
+MY_SURLBOOK=os.getenv( "SURLBOOK" )
+MY_SURLLIST=os.getenv( "SURLLIST" )
+MY_SURLCANCEL=os.getenv( "SURLCANCEL" )
+
+
 def login():
     print("Logging in....")
     result = requests.post(
         url=MY_SURLOGIN,
-        json={"email":MY_SLOIGN,"password":MY_SPASS}
+        json={"email": MY_SLOIGN, "password": MY_SPASS}
     )
     if result.status_code==200:
         print(result.status_code)
         response=json.loads(result.content)
-        token=response["token"]
+        token=response[ "token" ]
         print("Login Successful")
         i = str(token)
         token = i.split(",")
