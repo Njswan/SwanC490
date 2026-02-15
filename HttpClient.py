@@ -3,8 +3,8 @@ import os
 import json
 from dotenv import load_dotenv
 load_dotenv()
-MY_SPASS=os.getenv("SPASS")
-MY_SLOIGN=os.getenv("SLOGIN")
+MY_SPASS=os.getenv( "SPASS" )
+MY_SLOIGN=os.getenv( "SLOGIN" )
 MY_SURLOGIN=os.getenv("SURLOGIN")
 MY_SURLAVAILABLE=os.getenv("SURLAVAILABLE")
 MY_SURLBOOK=os.getenv("SURLBOOK")
