@@ -1,7 +1,12 @@
+import textwrap
+
 import requests
 import os
 import json
+import csv
 from dotenv import load_dotenv
+from langchain_core.tools import tool
+
 load_dotenv()
 MY_SPASS = os.getenv("SPASS")
 MY_SLOIGN = os.getenv("SLOGIN")
@@ -34,7 +39,6 @@ def login():
         print(result.status_code)
         print("Login Failed")
 
-
 def getmeetingrooms(accessToken):
     print("Getting Meeting Rooms...:")
     result = requests.get(
@@ -46,15 +50,24 @@ def getmeetingrooms(accessToken):
         print(result.status_code)
         response = json.loads(result.content)
         print("Metting Rooms Available:", response)
+        return json.dumps(response,indent=2)
     else:
         print(result.status_code)
         print("TOKEN AUTH FAILED")
 
+def savebooking(new_id, room_id, start_time, end_time):
+    file_exists = os.path.exists("Mybookings.csv") and os.path.getsize("Mybookings.csv") > 0
+    with open("Mybookings.csv", "a+", newline="") as file:
+        writer = csv.writer(file)
+        if not file_exists:
+            writer.writerow(["Booking ID", "Room ID", "Start Time", "End Time"])
+        writer.writerow([new_id, room_id, start_time, end_time])
 
 def bookroom(accessToken):
     start_time = input("Please enter start time in the python strftime format IE 2026-02-05 11:00 AM:")
     end_time = input("Please enter end time in the python strftime format IE 2026-02-05 11:00 AM:")
     room_id = input("please enter room ID:")
+    mybookings = []
 
     url = f"{MY_SURLBOOK}/{room_id}/book/"
     result = requests.post(
@@ -66,7 +79,14 @@ def bookroom(accessToken):
     if result.status_code == 201:
         print("Successfully Created Meeting!")
         print(result.status_code)
-        print(result.content)
+        bookings_result = requests.get(
+            url=f"{MY_SURLBOOK}/my-bookings/",
+            headers={"Authorization": f"Bearer {accessToken}"}
+        )
+        bookings = bookings_result.json()
+        new_id = bookings[-1]['id'] if bookings else None
+        savebooking(new_id, room_id, start_time, end_time)
+        return new_id
     else:
         print("Failure Creating meeting, please contact system admin")
         print(result.status_code)
@@ -80,9 +100,9 @@ def getbookings(accessToken):
 
     )
     if result.status_code == 200:
-        response = json.loads(result.content)
-        print(result.status_code)
-        print("Current Bookings:", response)
+        response = textwrap.fill(str(json.loads(result.content)), width=120)
+        print("Successfully Retrieved bookings.", "\nCurrent Bookings:\n", response)
+        return json.dumps(response,indent=2)
     else:
         print(result.status_code)
         print("TOKEN AUTH FAILED, UNABLE TO RETRIEVE BOOKINGS, PLEASE CONTACT SYTEM ADMIN.")
@@ -108,9 +128,9 @@ def delmeeting(accessToken):
 def main():
     accessToken = login()
     if accessToken:
-        getmeetingrooms(accessToken)
+        #getmeetingrooms(accessToken)
         getbookings(accessToken)
-        bookroom(accessToken)
+        #bookroom(accessToken)
         delmeeting(accessToken)
 
 

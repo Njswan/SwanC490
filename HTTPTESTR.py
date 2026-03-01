@@ -37,6 +37,7 @@ def test_stomprtest(capsys,auth_token,monkeypatch):
     bookroom(auth_token)
     captured = capsys.readouterr()
     assert "201" in captured.out
+    print(f'\n{captured.out}')
     inputs = iter([
         start_time,  # start_time
         end_time,  # end_time
@@ -46,7 +47,9 @@ def test_stomprtest(capsys,auth_token,monkeypatch):
     bookroom(auth_token)
     captured = capsys.readouterr()
     assert "400" in captured.out
+    print(f'\n{captured.out}')
     getbookings(auth_token)
+
 
 
 if __name__ == '__main__':
