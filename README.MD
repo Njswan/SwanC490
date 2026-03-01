@@ -94,9 +94,10 @@ For file transcription, use:
 
 Convert audio files with ffmpeg:
 ```bash
-ffmpeg -i input.mp3 -ar 16000 -ac 1 test.wav
+ffmpeg -i input.mp3 -ar 16000 -ac 1 clinton.wav
 ```
 
 ## License
 
 MIT
+
