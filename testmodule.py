@@ -3,7 +3,7 @@ import vosk
 import time
 
 from main import MODEL_PATH, check_model, file_transcription
-from HttpClient import login, getmeetingrooms, bookroom, getbookings, savebooking,delmeeting
+from HttpClient import login, getmeetingrooms, bookroom, getbookings, delmeeting
 from Agent0 import search
 
 
@@ -13,7 +13,8 @@ def auth_token():
     # This will show up in your terminal
     return token
 
-def test_agenttest(monkeypatch,capsys):
+
+def test_agenttest(monkeypatch, capsys):
     accesstoken = login()
     ts = int(time.time())
 
@@ -40,7 +41,7 @@ def test_agenttest(monkeypatch,capsys):
     recognizer = vosk.KaldiRecognizer(model, 16000)
     file_transcription(recognizer)
     with open('Filetranscript.txt', 'r') as f:
-        content = f.read()
+        f.read()
     captured = capsys.readouterr()
     print(f'\n\nTranscribed: {captured.out}\n')
     print(new_id)
@@ -49,7 +50,7 @@ def test_agenttest(monkeypatch,capsys):
     result = search()
     capsys.readouterr()  # clear the buffer
     assert result is not None and "Success" in result, f"LLM response missing 'Success,': {result[:200] if result else 'None'}"
-    monkeypatch.setattr('builtins.input', lambda _: str(new_id) )
+    monkeypatch.setattr('builtins.input', lambda _: str(new_id))
     delmeeting(accesstoken)
     captured = capsys.readouterr()
 

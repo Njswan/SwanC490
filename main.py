@@ -3,9 +3,6 @@ import wave
 import json
 import vosk
 import pyaudio
-
-
-
 MODEL_PATH = "vosk-model-en-us-0.22-lgraph"
 
 
