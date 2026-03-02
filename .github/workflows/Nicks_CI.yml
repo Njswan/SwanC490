@@ -18,7 +18,7 @@ jobs:
         run: docker build -t vosk-tts .
 
       - name: Run linter
-        run: docker run --rm vosk-tts flake8 main.py testmodule.py HttpClient.py --max-line-length=999
+        run: docker run --rm vosk-tts flake8 main.py testmodule.py HttpClient.py Agent0.py --max-line-length=999
 
       - name: Run tests
         env:
