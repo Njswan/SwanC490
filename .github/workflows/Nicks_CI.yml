@@ -1,25 +1,31 @@
 name: CI
-
 on:
   push:
     branches: [master]
   pull_request:
     branches: [master]
-
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
-
+    services:
+      ollama:
+        image: ollama/ollama
+        ports:
+          - 11434:11434
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-
+      - name: Pull Ollama model
+        run: |
+          until curl -s http://localhost:11434/api/tags > /dev/null 2>&1; do
+            echo "Waiting for Ollama..."
+            sleep 2
+          done
+          curl -X POST http://localhost:11434/api/pull -d '{"name":"llama3.2:3b"}'
       - name: Build Docker image
         run: docker build -t vosk-tts .
-
       - name: Run linter
         run: docker run --rm vosk-tts flake8 main.py testmodule.py HttpClient.py Agent0.py --max-line-length=999
-
       - name: Run tests
         env:
           SLOGIN: ${{ secrets.SLOGIN }}
@@ -31,6 +37,7 @@ jobs:
           SURLCANCEL: ${{ secrets.SURLCANCEL }}
         run: |
           docker run --rm \
+            --network host \
             -v ${{ github.workspace }}/clinton.wav:/app/clinton.wav \
             -e SLOGIN=$SLOGIN \
             -e SPASS=$SPASS \
@@ -41,4 +48,3 @@ jobs:
             -e SURLCANCEL=$SURLCANCEL \
             vosk-tts \
             python testmodule.py -v -s
-
