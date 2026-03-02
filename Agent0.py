@@ -23,33 +23,30 @@ def search():
     print(f"Query from voice: {query}")
 
     template = """
-            if you succeed with the users request begin your response with Success,  ; then whatever your
-            response is
-            You have THREE data sources. You MUST check ALL THREE before answering.
-            Do NOT answer from only one source. If the data in the CSV file does 
-            not seem to match your expectations, move on to the server bookings.
+        IMPORTANT: Begin your response with "Success," if you found the answer,
+        or "Failure," if you did not.
 
-            SOURCE 1 - Local CSV bookings: {csv_data}
-            SOURCE 2 - Server bookings: {server_bookings}  
-            SOURCE 3 - Available rooms: {rooms}
+        You have THREE data sources. You MUST check ALL THREE before answering.
+        Do NOT answer from only one source. If the data in the CSV file does
+        not seem to match your expectations, move on to the server bookings.
 
-            Step 1: Read the question
-            Step 2: Check ALL THREE sources above
-            Step 3: If the CSV does not have what you need, use server bookings
-            Step 4: Combine the relevant information from all matching sources
-            Step 5: Answer accurately and check your work a second time before 
-            responding. Include the meetings starting time, ending time, 
-            meeting room number, and booking id in that order. Provide a concise 
-            summary ensuring all rooms that match the requested query are listed 
-            concisely and accurately. Do not be whiny.
-            Step 6: if asked about availability, the bookings only contianed booked entries, so the lack of an entry at 
-            the time you are looking at indicates it is available, the second id on the bookings is the room id the firs
-            t is the booking id
-            Step 6: If you failed to find the requested information prefix your response with Failure
-            If you succeeded in finding the requested information prefix your response with Success
-            
+        SOURCE 1 - Local CSV bookings: {csv_data}
+        SOURCE 2 - Server bookings: {server_bookings}
+        SOURCE 3 - Available rooms: {rooms}
 
-            Question: {query}"""
+        Step 1: Read the question
+        Step 2: Check ALL THREE sources above
+        Step 3: If the CSV does not have what you need, use server bookings
+        Step 4: Combine the relevant information from all matching sources
+        Step 5: Answer accurately. Include the meetings starting time, ending time,
+        meeting room number, and booking id in that order. Provide a concise
+        summary ensuring all rooms that match the requested query are listed
+        concisely and accurately.
+        Step 6: If asked about availability, the bookings only contain booked entries,
+        so the lack of an entry at the time indicates it is available. The second id
+        on the bookings is the room id, the first is the booking id.
+
+        Question: {query}"""
 
     prompt = ChatPromptTemplate.from_template(template=template)
     parser = StrOutputParser()
