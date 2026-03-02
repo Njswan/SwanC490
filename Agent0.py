@@ -59,8 +59,8 @@ def search():
     })
     print(response)
     return response
+
+
 if __name__ == "__main__":
-
-
     print("SCRIPT STARTED")
     search()
