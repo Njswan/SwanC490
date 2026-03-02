@@ -1,10 +1,10 @@
 from langchain_ollama import ChatOllama
 from langchain_community.document_loaders import CSVLoader
 from langchain_core.prompts import ChatPromptTemplate
-from langchain_core.output_parsers import StrOutputParser, JsonOutputParser
-from langchain_core.output_parsers import JsonOutputParser
-from langchain_ollama.embeddings import OllamaEmbeddings
-from HttpClient import login, getmeetingrooms, bookroom, getbookings
+from langchain_core.output_parsers import StrOutputParser
+
+
+from HttpClient import login, getmeetingrooms, getbookings
 
 model = ChatOllama(model="llama3.2:3b")
 
@@ -63,5 +63,7 @@ def search():
     print(response)
     return response
 if __name__ == "__main__":
+
+
     print("SCRIPT STARTED")
     search()
