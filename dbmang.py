@@ -1,0 +1,62 @@
+import sqlite3
+import uuid
+import os
+import csv
+
+
+def addroom(name,capacity):
+    conn = sqlite3.connect('db.sqlite3')
+    conn.execute(
+        'INSERT INTO booking_meetingroom ( room_name, capacity, is_active) VALUES (?, ?, ?)',
+        (str(name), str(capacity), True)
+    )
+    conn.commit()
+    conn.close()
+
+
+def removeroom(roomid):
+    conn = sqlite3.connect('db.sqlite3')
+    delduserbookings = conn.execute('SELECT * FROM booking_bookinghistory WHERE meeting_room_id = ?',
+                                    (str(roomid),)
+                                    ).fetchall()
+    conn.execute(
+        'DELETE FROM booking_meetingroom WHERE id = ? ',
+        (str(roomid),)
+    )
+    conn.execute('DELETE FROM booking_bookinghistory WHERE meeting_room_id = ?',
+                 (str(roomid),)
+                 )
+    conn.commit()
+    conn.close()
+    with open('cancelled_bookings.csv', 'w', newline='') as f:
+        writer = csv.writer(f)
+        writer.writerow(['ID','Start_Time','End_Time','Number_Of_Persons','Booker_ID','Meeting_Room_ID'])
+        writer.writerows(delduserbookings)
+
+def getrooms():
+    conn = sqlite3.connect('db.sqlite3')
+    rooms = conn.execute('SELECT * FROM booking_meetingroom').fetchall()
+    print(rooms)
+    conn.commit()
+    conn.close()
+    return rooms
+
+def get_data():
+    conn = sqlite3.connect('db.sqlite3')
+    conn.row_factory = sqlite3.Row
+    cursor = conn.execute('SELECT * FROM booking_meetingroom')
+    columns = [desc[0] for desc in cursor.description]
+    rows = [dict(row) for row in cursor.fetchall()]
+    conn.close()
+    return columns, rows
+
+
+def changecapacity(roomid,new_capacity):
+    conn = sqlite3.connect('db.sqlite3')
+    conn.execute(
+        'UPDATE booking_meetingroom SET capacity = ? WHERE id = ?',
+        (str(new_capacity),str(roomid))
+    )
+    conn.commit()
+    conn.close()
+
