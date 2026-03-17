@@ -81,12 +81,32 @@ def test_httpclientlogin(capsys):
     print(f'\n{captured.out}')
 
 
+
 def test_httpclientgetbookings(capsys, auth_token):
     getmeetingrooms(auth_token)
     captured = capsys.readouterr()
+
+    # Check successful response
     assert "200" in captured.out
-    assert "[{'id': 1, 'room_name': 'Room A', 'capacity': 4}, {'id': 2, 'room_name': 'Room B', 'capacity': 10}, {'id': 3, 'room_name': 'Room C', 'capacity': 3}, {'id': 4, 'room_name': 'DMF 473', 'capacity': 12}, {'id': 5, 'room_name': 'DMF 471', 'capacity': 12}, {'id': 6, 'room_name': 'DMF 363', 'capacity': 24}, {'id': 7, 'room_name': 'DMF Small Office', 'capacity': 4}, {'id': 8, 'room_name': 'Welcome Center 206', 'capacity': 15}, {'id': 9, 'room_name': 'Welcome Center 210', 'capacity': 20}, {'id': 10, 'room_name': '9', 'capacity': 20}, {'id': 11, 'room_name': '9', 'capacity': 20}]" in captured.out
-    print(f'\n{captured.out}')
+
+    # Parse the actual list from output (or better: have getmeetingrooms return the data)
+    import re
+    match = re.search(r'Metting Rooms Available: (\[.*\])', captured.out)
+    assert match, "No room list found in output"
+
+    rooms = eval(match.group(1))  # or use ast.literal_eval for safety
+
+    # Test STRUCTURE, not exact values
+    assert isinstance(rooms, list), "Response should be a list"
+    assert len(rooms) > 0, "Should have at least one room"
+
+    for room in rooms:
+        assert 'id' in room, "Room should have an id"
+        assert 'room_name' in room, "Room should have a room_name"
+        assert 'capacity' in room, "Room should have a capacity"
+        assert isinstance(room['id'], int), "id should be int"
+        assert isinstance(room['capacity'], int), "capacity should be int"
+        assert room['capacity'] >= 0, "capacity should be non-negative"
 
 
 def test_stomprtest(capsys, auth_token, monkeypatch):

@@ -10,7 +10,7 @@ RUN apt-get update && apt-get install -y \
     wget \
     && rm -rf /var/lib/apt/lists/*
 
-RUN pip install vosk pyaudio flake8 requests python-dotenv pytest \
+RUN pip install vosk pyaudio flake8 requests python-dotenv pytest nicegui\
     langchain langchain-ollama langchain-community langchain-core
 
 RUN wget https://alphacephei.com/vosk/models/vosk-model-en-us-0.22-lgraph.zip \
@@ -18,11 +18,11 @@ RUN wget https://alphacephei.com/vosk/models/vosk-model-en-us-0.22-lgraph.zip \
     && rm vosk-model-en-us-0.22-lgraph.zip
 
 COPY ./main.py .
-COPY ./testmodule.py .
+COPY tests/testmodule.py .
 COPY ./clinton.wav .
 COPY ./HttpClient.py .
 COPY ./Agent0.py .
-##COPY ./.env .
+COPY ./.env .
 COPY ./voice.wav .
 COPY ./Mybookings.csv .
 
