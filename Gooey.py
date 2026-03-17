@@ -199,4 +199,4 @@ with ui.footer():
     darkmode()
     footer_label()
 
-ui.run(storage_secret="bsu-meeting-rooms")
+ui.run(storage_secret="bsu-meeting-rooms",title="BSU Meeting Rooms Admin Panel")
