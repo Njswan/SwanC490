@@ -1,0 +1,11 @@
+vosk
+pyaudio
+flake8
+requests
+python-dotenv
+pytest
+nicegui
+langchain
+langchain-ollama
+langchain-community
+langchain-core
