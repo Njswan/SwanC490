@@ -81,7 +81,6 @@ def test_httpclientlogin(capsys):
     print(f'\n{captured.out}')
 
 
-
 def test_httpclientgetbookings(capsys, auth_token):
     getmeetingrooms(auth_token)
     captured = capsys.readouterr()
