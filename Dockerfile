@@ -22,7 +22,7 @@ COPY tests/testmodule.py .
 COPY ./clinton.wav .
 COPY ./HttpClient.py .
 COPY ./Agent0.py .
-COPY ./.env .
+##COPY ./.env .
 COPY ./voice.wav .
 COPY ./Mybookings.csv .
 
