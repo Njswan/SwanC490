@@ -3,9 +3,7 @@ from customthemes import (
     apply_theme,
     reapply_theme,
     set_dark,
-    is_dark,
     THEME_DATA,
-    get_font,
     get_font_css,
     get_title_color,
     get_separator,
@@ -14,7 +12,7 @@ from customthemes import (
     load_all_fonts,
     current_theme,
 )
-from dbmang import addroom, removeroom, getrooms, changecapacity, get_data
+from dbmang import addroom, removeroom, changecapacity, get_data
 
 load_all_fonts()
 
@@ -93,7 +91,6 @@ def dashboard():
 def displaycurrrooms():
     ff = get_font_css()
     tc = get_title_color()
-    lc = get_label_color()
     styled_label("Current Meeting Rooms")
     columns, rows = get_data()
     for i, row in enumerate(rows):
@@ -199,4 +196,4 @@ with ui.footer():
     darkmode()
     footer_label()
 
-ui.run(storage_secret="bsu-meeting-rooms",title="BSU Meeting Rooms Admin Panel")
+ui.run(storage_secret="bsu-meeting-rooms", title="BSU Meeting Rooms Admin Panel")
