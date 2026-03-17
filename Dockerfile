@@ -22,6 +22,9 @@ COPY tests/testmodule.py .
 COPY ./clinton.wav .
 COPY ./HttpClient.py .
 COPY ./Agent0.py .
+COPY ./Gooey.py .
+COPY ./customthemes.py .
+COPY ./dbmang.py .
 ##COPY ./.env .
 COPY ./voice.wav .
 COPY ./Mybookings.csv .
