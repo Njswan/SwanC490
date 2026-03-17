@@ -196,4 +196,4 @@ with ui.footer():
     darkmode()
     footer_label()
 
-ui.run(storage_secret="bsu-meeting-rooms", title="BSU Meeting Rooms Admin Panel")
+ui.run(storage_secret='bsu-meeting-rooms', host='0.0.0.0', port=8081, title="BSU Meeting Rooms Admin Panel")
