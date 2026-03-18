@@ -28,5 +28,8 @@ COPY ./dbmang.py .
 ##COPY ./.env .
 COPY ./voice.wav .
 COPY ./Mybookings.csv .
+COPY ./testdb.sqlite3 .
+COPY tests/Networktest.py .
 
 CMD ["python", "testmodule.py"]
+##CMD ["python", "Networktest.py"]
