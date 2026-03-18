@@ -17,7 +17,7 @@ def auth_token():
     return token
 
 
-def agenttest(monkeypatch, capsys):
+def test_agenttest(monkeypatch, capsys):
     accesstoken = login()
     ts = int(time.time())
 
