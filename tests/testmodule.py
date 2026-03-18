@@ -2,6 +2,7 @@ import pytest
 import vosk
 import time
 import sqlite3
+import re
 
 from main import MODEL_PATH, check_model, file_transcription
 from HttpClient import login, getmeetingrooms, bookroom, getbookings, delmeeting
@@ -89,7 +90,6 @@ def test_httpclientgetbookings(capsys, auth_token):
     assert "200" in captured.out
 
     # Parse the actual list from output (or better: have getmeetingrooms return the data)
-    import re
 
     match = re.search(r"Metting Rooms Available: (\[.*\])", captured.out)
     assert match, "No room list found in output"
