@@ -65,7 +65,6 @@ jobs:
           scp -o StrictHostKeyChecking=no -i ~/.ssh/id_ed25519 \
             Gooey.py customthemes.py dbmang.py \
             ${{ secrets.SSH_USER }}@${{ secrets.DROPLET_IP }}:/opt/Room_booking_serve/
-
           ssh -o StrictHostKeyChecking=no -i ~/.ssh/id_ed25519 ${{ secrets.SSH_USER }}@${{ secrets.DROPLET_IP }} "
             cd /opt/Room_booking_serve &&
             source venv/bin/activate &&
@@ -73,3 +72,16 @@ jobs:
             python3 manage.py migrate &&
             sudo systemctl restart roombooking    
           "
+  post-deploy-test:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Install dependencies
+        run: pip install requests python-dotenv pytest
+      - name: Run network tests
+        env:
+          SWEBSITE: ${{ secrets.SWEBSITE }}
+          SURLLIST: ${{ secrets.SURLLIST }}
+        run: pytest tests/Networktest.py -v -s
