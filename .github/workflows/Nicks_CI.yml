@@ -63,7 +63,7 @@ jobs:
       - name: Deploy to server
         run: |
           scp -o StrictHostKeyChecking=no -i ~/.ssh/id_ed25519 \
-            Gooey.py customthemes.py dbmang.py Mybookings.csv \
+            Gooey.py customthemes.py dbmang.py \
             ${{ secrets.SSH_USER }}@${{ secrets.DROPLET_IP }}:/opt/Room_booking_serve/
 
           ssh -o StrictHostKeyChecking=no -i ~/.ssh/id_ed25519 ${{ secrets.SSH_USER }}@${{ secrets.DROPLET_IP }} "
