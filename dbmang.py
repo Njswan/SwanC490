@@ -2,8 +2,8 @@ import sqlite3
 import csv
 
 
-def addroom(name, capacity):
-    conn = sqlite3.connect("db.sqlite3")
+def addroom(name, capacity, db_path="db.sqlite3"):
+    conn = sqlite3.connect(db_path)
     conn.execute(
         "INSERT INTO booking_meetingroom ( room_name, capacity, is_active) VALUES (?, ?, ?)",
         (str(name), str(capacity), True),
@@ -12,8 +12,8 @@ def addroom(name, capacity):
     conn.close()
 
 
-def removeroom(roomid):
-    conn = sqlite3.connect("db.sqlite3")
+def removeroom(roomid, db_path="db.sqlite3"):
+    conn = sqlite3.connect(db_path)
     delduserbookings = conn.execute(
         "SELECT * FROM booking_bookinghistory WHERE meeting_room_id = ?", (str(roomid),)
     ).fetchall()
@@ -38,8 +38,8 @@ def removeroom(roomid):
         writer.writerows(delduserbookings)
 
 
-def getrooms():
-    conn = sqlite3.connect("db.sqlite3")
+def getrooms(db_path="db.sqlite3"):
+    conn = sqlite3.connect(db_path)
     rooms = conn.execute("SELECT * FROM booking_meetingroom").fetchall()
     print(rooms)
     conn.commit()
@@ -47,8 +47,8 @@ def getrooms():
     return rooms
 
 
-def get_data():
-    conn = sqlite3.connect("db.sqlite3")
+def get_data(db_path="db.sqlite3"):
+    conn = sqlite3.connect(db_path)
     conn.row_factory = sqlite3.Row
     cursor = conn.execute("SELECT * FROM booking_meetingroom")
     columns = [desc[0] for desc in cursor.description]
@@ -57,8 +57,8 @@ def get_data():
     return columns, rows
 
 
-def changecapacity(roomid, new_capacity):
-    conn = sqlite3.connect("db.sqlite3")
+def changecapacity(roomid, new_capacity, db_path="db.sqlite3"):
+    conn = sqlite3.connect(db_path)
     conn.execute(
         "UPDATE booking_meetingroom SET capacity = ? WHERE id = ?",
         (str(new_capacity), str(roomid)),
