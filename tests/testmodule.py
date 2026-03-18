@@ -1,7 +1,6 @@
 import pytest
 import vosk
 import time
-import requests
 import sqlite3
 
 from main import MODEL_PATH, check_model, file_transcription
